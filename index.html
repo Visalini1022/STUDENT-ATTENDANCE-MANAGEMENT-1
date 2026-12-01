@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>ClassTrack | Student Attendance</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <a class="brand" href="#" aria-label="ClassTrack home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>ClassTrack</span>
+      </a>
+      <p class="header-note">A clearer view of every class day.</p>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">ATTENDANCE MANAGEMENT</p>
+        <h1 id="page-title">Good day, teacher <span aria-hidden="true">✦</span></h1>
+        <p class="intro-copy">Keep your class organized. Every student's progress, all in one place.</p>
+      </div>
+      <label class="date-picker">
+        <span>Attendance date</span>
+        <input id="attendance-date" type="date">
+      </label>
+    </section>
+
+    <section class="stats-grid" aria-label="Attendance summary">
+      <article class="stat-card">
+        <div class="stat-icon total-icon" aria-hidden="true">◎</div>
+        <div><p>Total students</p><strong id="total-students">0</strong></div>
+        <span class="stat-caption">in your class</span>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon present-icon" aria-hidden="true">✓</div>
+        <div><p>Present today</p><strong id="present-count">0</strong></div>
+        <span class="stat-caption">marked present</span>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon absent-icon" aria-hidden="true">–</div>
+        <div><p>Absent today</p><strong id="absent-count">0</strong></div>
+        <span class="stat-caption">marked absent</span>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon rate-icon" aria-hidden="true">↗</div>
+        <div><p>Class attendance</p><strong id="class-rate">0%</strong></div>
+        <span class="stat-caption">for selected date</span>
+      </article>
+    </section>
+
+    <section class="content-card" aria-labelledby="students-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="students-title">Students</h2>
+          <p>Register students and mark their daily attendance.</p>
+        </div>
+        <span class="date-badge" id="selected-date-label"></span>
+      </div>
+
+      <form class="add-student-form" id="add-student-form">
+        <label class="field">
+          <span>Student name</span>
+          <input id="student-name" name="studentName" type="text" placeholder="e.g. Alex Johnson" maxlength="80" required>
+        </label>
+        <label class="field">
+          <span>Register number</span>
+          <input id="register-number" name="registerNumber" type="text" placeholder="e.g. 2024001" maxlength="30" required>
+        </label>
+        <button class="button button-primary add-button" type="submit"><span aria-hidden="true">＋</span> Add student</button>
+      </form>
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Student</th>
+              <th scope="col">Register no.</th>
+              <th scope="col">Attendance</th>
+              <th scope="col">Overall rate</th>
+              <th scope="col">Mark today</th>
+            </tr>
+          </thead>
+          <tbody id="student-list"></tbody>
+        </table>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">✎</span>
+          <h3>No students yet</h3>
+          <p>Add your first student above to start taking attendance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-card" aria-labelledby="report-title">
+      <div class="report-icon" aria-hidden="true">▤</div>
+      <div class="report-copy">
+        <p class="eyebrow">CLASS OVERVIEW</p>
+        <h2 id="report-title">Attendance report</h2>
+        <p id="report-summary">Your attendance report will appear here once you start marking students.</p>
+      </div>
+      <div class="report-rate">
+        <span>Overall attendance</span>
+        <strong id="overall-rate">0%</strong>
+      </div>
+    </section>
+
+    <footer>ClassTrack <span aria-hidden="true">·</span> Your class records are saved on this device.</footer>
+  </main>
+</body>
+</html>
